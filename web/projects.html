@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المشاريع | مركز إسناد الدولي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c6c6c7", "inverse-primary": "#ffaedb", "on-primary-container": "#ffaada", "on-secondary-fixed": "#1a1c1c", "surface": "#f8f9fa", "on-tertiary-fixed-variant": "#474747", "tertiary-fixed-dim": "#c8c6c6", "on-secondary-fixed-variant": "#454747", "surface-dim": "#d9dadb", "surface-bright": "#f8f9fa", "primary-container": "#8a2b6b", "outline": "#85727b", "outline-variant": "#d8c0ca", "surface-container-low": "#f3f4f5", "primary": "#6d0f52", "error": "#ba1a1a", "on-primary": "#ffffff", "surface-variant": "#e1e3e4", "secondary": "#5d5f5f", "on-primary-fixed-variant": "#7d2060", "surface-tint": "#9b3979", "tertiary-fixed": "#e4e2e2", "on-surface-variant": "#53424a", "secondary-container": "#dfe0e0", "background": "#f8f9fa", "inverse-on-surface": "#f0f1f2", "error-container": "#ffdad6", "on-tertiary-fixed": "#1b1c1c", "secondary-fixed": "#e2e2e2", "inverse-surface": "#2e3132", "on-secondary-container": "#616363", "on-error-container": "#93000a", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "tertiary-container": "#515151", "primary-fixed": "#ffd8eb", "tertiary": "#3a3a3a", "surface-container-high": "#e7e8e9", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffaedb", "on-surface": "#191c1d", "on-error": "#ffffff", "surface-container": "#edeeef", "on-primary-fixed": "#3c002b", "on-tertiary-container": "#c5c4c3", "on-background": "#191c1d", "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+            "spacing": { "container-max": "1280px", "base": "8px", "gutter": "24px", "margin-mobile": "16px", "margin-desktop": "64px" },
+            "fontFamily": { "headline-lg": ["Noto Kufi Arabic", "Manrope"], "label-md": ["Noto Kufi Arabic", "Manrope"], "body-lg": ["Noto Kufi Arabic", "Manrope"], "headline-lg-mobile": ["Noto Kufi Arabic", "Manrope"], "display-lg": ["Noto Kufi Arabic", "Manrope"], "body-md": ["Noto Kufi Arabic", "Manrope"], "label-sm": ["Noto Kufi Arabic", "Manrope"], "headline-md": ["Noto Kufi Arabic", "Manrope"] },
+            "fontSize": { "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}], "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}] }
+          },
+        },
+      }
+</script>
+<style>
+    body { font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif; background-color: #f8f9fa; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+    .project-card:hover { box-shadow: 0px 4px 12px rgba(0,0,0, 0.05); }
+    .project-card:hover .project-img { transform: scale(1.05); }
+    .project-img { transition: transform 0.5s ease; }
+    .hamburger-line { display: block; width: 22px; height: 2px; background-color: #6d0f52; border-radius: 2px; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: center; }
+    .hamburger-btn.active .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger-btn.active .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger-btn.active .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease; opacity: 0; }
+    .mobile-menu.open { max-height: 500px; opacity: 1; }
+    .back-to-top { transform: translateY(20px); opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .back-to-top.visible { transform: translateY(0); opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(109, 15, 82, 0.35); }
+    .menu-overlay { position: fixed; inset: 0; background: rgba(25, 28, 29, 0.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 40; opacity: 0; visibility: hidden; transition: all 0.35s ease; }
+    .menu-overlay.active { opacity: 1; visibility: visible; }
+    .mobile-menu .menu-item { transform: translateX(20px); opacity: 0; transition: all 0.3s ease; }
+    .mobile-menu.open .menu-item:nth-child(1) { transition-delay: 0.08s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(2) { transition-delay: 0.14s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(3) { transition-delay: 0.20s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(4) { transition-delay: 0.26s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(5) { transition-delay: 0.32s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(6) { transition-delay: 0.38s; transform: translateX(0); opacity: 1; }
+    .mobile-menu.open .menu-item:nth-child(7) { transition-delay: 0.44s; transform: translateX(0); opacity: 1; }
+    [data-i18n] { transition: opacity 0.2s ease; }
+    .lang-switching [data-i18n] { opacity: 0; }
+    .modal-backdrop { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,0.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; visibility:hidden; transition:all 0.3s ease; }
+    .modal-backdrop.active { opacity:1; visibility:visible; }
+    .modal-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.9); z-index:101; width:90%; max-width:540px; max-height:90vh; overflow-y:auto; background:white; border-radius:1.5rem; box-shadow:0 25px 60px rgba(0,0,0,0.15); opacity:0; visibility:hidden; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .modal-panel.active { opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1); }
+    .form-field { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .form-field:focus { border-color: #8A2B6B; box-shadow: 0 0 0 3px rgba(138,43,107,0.15); outline:none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; display: inline-block; }
+    .isnad-toast { animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes toastIn { 0% { opacity: 0; transform: translate(-50%, 20px); } 100% { opacity: 1; transform: translate(-50%, 0); } }
+    .logo-spin-wrapper { display: inline-block; cursor: pointer; perspective: 600px; position: relative; }
+    .logo-spin-wrapper img { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease; transform-style: preserve-3d; }
+    .logo-spin-wrapper:hover img { box-shadow: 0 0 0 4px rgba(109, 15, 82, 0.15), 0 8px 24px rgba(109, 15, 82, 0.2); }
+    .logo-spin-wrapper.spinning img { animation: logoSpin3D 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes logoSpin3D { 0% { transform: rotateY(0deg) scale(1); } 50% { transform: rotateY(180deg) scale(0.9); } 100% { transform: rotateY(360deg) scale(1); } }
+    .logo-spin-wrapper.spinning::after { content: ''; position: absolute; inset: -6px; border-radius: 9999px; background: conic-gradient(from 0deg, transparent, rgba(109, 15, 82, 0.3), transparent, rgba(155, 57, 121, 0.2), transparent); animation: glowRotate 1s linear forwards; z-index: -1; }
+    @keyframes glowRotate { 0% { opacity: 0; transform: rotate(0deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: rotate(360deg); } }
+</style>
+</head>
+<body class="bg-background text-on-background">
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="modal-backdrop" id="modalBackdrop"></div>
+
+<div class="modal-panel" id="actionModal">
+    <button onclick="closeModal()" class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 cursor-pointer z-10 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+        <span class="material-symbols-outlined text-3xl">close</span>
+    </button>
+    <div class="p-6 md:p-8 pt-10">
+        <form id="joinForm" action="https://formsubmit.co/Projects@isnadintel.org" method="POST">
+            <input type="hidden" name="_subject" value="طلب انضمام جديد - مركز إسناد الدولي"/>
+            <input type="hidden" name="_captcha" value="false"/>
+            <input type="hidden" name="_template" value="table"/>
+            <input type="hidden" name="_next" value=""/>
+            <input type="hidden" name="نوع العضوية" id="hiddenMembershipType" value="متطوع"/>
+            <h3 class="font-headline-md text-primary mb-2" data-i18n="modal.joinTitle">انضم إلى عائلة إسناد</h3>
+            <p class="font-body-md text-secondary mb-6" data-i18n="modal.joinDesc">اختر نوع العضوية التي تناسب شغفك وكن جزءاً من التغيير.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input type="radio" name="membership" value="volunteer" class="hidden peer" checked/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">volunteer_activism</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typeVolunteer">متطوع</span>
+                </label>
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center">
+                    <input type="radio" name="membership" value="partner" class="hidden peer"/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">handshake</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typePartner">شريك</span>
+                </label>
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center">
+                    <input type="radio" name="membership" value="ambassador" class="hidden peer"/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">campaign</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typeAmbassador">سفير</span>
+                </label>
+            </div>
+            <div class="mb-6" id="volunteerFields">
+                <div class="space-y-4">
+                    <input type="text" id="volName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="الاسم الكامل" data-i18n-placeholder="modal.namePh" required/>
+                    <input type="email" id="volEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="بريدك الإلكتروني" data-i18n-placeholder="modal.emailPh" required/>
+                    <input type="tel" id="volPhone" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="رقم الهاتف" data-i18n-placeholder="modal.phonePh" required/>
+                    <select id="volArea" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md appearance-none cursor-pointer bg-white" required>
+                        <option value="" disabled selected data-i18n="modal.areaInterest">مجال الاهتمام</option>
+                        <option value="الصحة" data-i18n="modal.areaHealth">الصحة</option>
+                        <option value="التعليم" data-i18n="modal.areaEdu">التعليم</option>
+                        <option value="البيئة" data-i18n="modal.areaEnv">البيئة</option>
+                        <option value="الإغاثة" data-i18n="modal.areaRelief">الإغاثة</option>
+                    </select>
+                    <textarea id="volWhy" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="لماذا تريد الانضمام إلينا؟ (اختياري)" data-i18n-placeholder="modal.whyJoinPh"></textarea>
+                </div>
+            </div>
+            <div class="mb-6 hidden" id="partnerFields">
+                <div class="space-y-4">
+                    <input type="text" id="orgName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="اسم المؤسسة / المنظمة" data-i18n-placeholder="modal.orgNamePh" required/>
+                    <input type="email" id="orgEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="البريد الرسمي" data-i18n-placeholder="modal.orgEmailPh" required/>
+                    <input type="url" id="orgWeb" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="الموقع الإلكتروني" data-i18n-placeholder="modal.orgWebPh"/>
+                    <textarea id="orgNote" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="نبذة عن الشراكة المقترحة (اختياري)" data-i18n-placeholder="modal.partnershipNotePh"></textarea>
+                </div>
+            </div>
+            <div class="mb-6 hidden" id="ambassadorFields">
+                <div class="space-y-4">
+                    <input type="text" id="ambName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="الاسم الكامل" data-i18n-placeholder="modal.namePh" required/>
+                    <input type="email" id="ambEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="بريدك الإلكتروني" data-i18n-placeholder="modal.emailPh" required/>
+                    <input type="text" id="ambSpecialty" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="مجال التخصص" data-i18n-placeholder="modal.specialtyPh" required/>
+                    <textarea id="ambBio" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="خبراتك ومهاراتك (اختياري)" data-i18n-placeholder="modal.bioPh"></textarea>
+                </div>
+            </div>
+            <label class="flex items-start gap-3 mb-6 cursor-pointer">
+                <input type="checkbox" id="agreeTerms" class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" required/>
+                <span class="font-label-sm text-secondary" data-i18n="modal.agreeTerms">أوافق على <a href="#" class="text-primary underline hover:no-underline">سياسة الخصوصية</a> و <a href="#" class="text-primary underline hover:no-underline">شروط الاستخدام</a></span>
+            </label>
+            <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-headline-md hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/25 cursor-pointer" id="joinSubmitBtn">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">how_to_reg</span>
+                <span data-i18n="modal.joinBtn">إرسال الطلب</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant transition-shadow duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex items-center gap-3 flex-shrink-0">
+        <div class="logo-spin-wrapper" id="logoWrapper" onclick="spinLogo(event)" title="اضغط للدوران">
+            <a href="index.html" onclick="event.preventDefault()"><img src="logo.png" alt="ISNAD Logo" class="h-10 w-10 md:h-12 md:w-12 object-cover rounded-full border-2 border-primary/20 shadow-sm"></a>
+        </div>
+        <div class="hidden sm:block">
+            <span class="font-headline-md text-headline-md font-bold text-primary block leading-tight text-sm md:text-base">ISNAD</span>
+            <span class="text-[10px] md:text-xs text-secondary">International Center</span>
+        </div>
+    </div>
+    <nav class="hidden md:flex gap-8 items-center">
+        <a class="nav-link font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="nav-link font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="about.html" data-i18n="nav.about">About Us</a>
+        <a class="nav-link font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="programs.html" data-i18n="nav.programs">Programs</a>
+        <a class="nav-link font-label-md text-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1 font-bold" href="projects.html" data-i18n="nav.projects">Projects</a>
+        <a class="nav-link font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+        <button id="langBtn" onclick="setLanguage(localStorage.getItem('isnad_lang') === 'en' ? 'ar' : 'en')" class="px-3 py-1.5 border-2 border-primary text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-white transition-all cursor-pointer min-w-[44px]">EN</button>
+        <div class="hidden md:flex gap-3 items-center">
+            <button class="border border-primary text-primary px-5 py-2 rounded-lg font-label-md hover:bg-primary-fixed transition-colors cursor-pointer" onclick="openModal('join')" data-i18n="btn.joinUs">Join Us</button>
+        </div>
+        <button class="hamburger-btn md:hidden flex flex-col items-center justify-center gap-[6px] w-11 h-11 rounded-lg hover:bg-primary-fixed/30 transition-colors cursor-pointer" id="hamburgerBtn" aria-label="فتح القائمة" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+</div>
+<div class="mobile-menu md:hidden bg-surface border-b border-outline-variant" id="mobileMenu">
+    <div class="px-margin-mobile py-4 space-y-1">
+        <a class="menu-item block py-3 px-4 rounded-lg font-label-md text-secondary hover:bg-primary-fixed/30 hover:text-primary transition-colors" href="index.html"><span class="material-symbols-outlined text-lg ml-2 align-middle">home</span><span data-i18n="nav.home">Home</span></a>
+        <a class="menu-item block py-3 px-4 rounded-lg font-label-md text-secondary hover:bg-primary-fixed/30 hover:text-primary transition-colors" href="about.html"><span class="material-symbols-outlined text-lg ml-2 align-middle">group</span><span data-i18n="nav.about">About Us</span></a>
+        <a class="menu-item block py-3 px-4 rounded-lg font-label-md text-secondary hover:bg-primary-fixed/30 hover:text-primary transition-colors" href="programs.html"><span class="material-symbols-outlined text-lg ml-2 align-middle">school</span><span data-i18n="nav.programs">Programs</span></a>
+        <a class="menu-item block py-3 px-4 rounded-lg font-label-md text-primary bg-primary-fixed/30 font-bold" href="projects.html"><span class="material-symbols-outlined text-lg ml-2 align-middle" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">work</span><span data-i18n="nav.projects">Projects</span></a>
+        <a class="menu-item block py-3 px-4 rounded-lg font-label-md text-secondary hover:bg-primary-fixed/30 hover:text-primary transition-colors" href="contact.html"><span class="material-symbols-outlined text-lg ml-2 align-middle">mail</span><span data-i18n="nav.contact">Contact</span></a>
+        <div class="menu-item flex gap-3 pt-4">
+            <button class="flex-1 border border-primary text-primary py-3 rounded-lg font-label-md hover:bg-primary-fixed transition-colors cursor-pointer" onclick="openModal('join')" data-i18n="btn.joinUs">Join Us</button>
+        </div>
+    </div>
+</div>
+</header>
+
+<main class="pt-32 pb-24">
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16">
+<div class="border-r-4 border-primary pr-6">
+<h1 class="font-display-lg text-display-lg mb-4 text-on-surface" data-i18n="projects.heroTitle">مشاريعنا الاستراتيجية</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl" data-i18n="projects.heroDesc">مبادراتنا تركز على تمكين المرأة والصحة العامة والتوعية المجتمعية، لتحقيق تأثير مستدام في حياة الأفراد والمجتمعات.</p>
+</div>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-12 flex flex-wrap gap-4" id="filterChips">
+<span class="filter-chip bg-primary text-on-primary px-6 py-2 rounded-full font-label-md cursor-pointer" data-filter="all" data-i18n="filter.all">الكل</span>
+<span class="filter-chip bg-primary-fixed/30 text-primary px-6 py-2 rounded-full font-label-md hover:bg-primary-fixed/50 cursor-pointer transition-colors" data-filter="health" data-i18n="filter.health">الصحة</span>
+<span class="filter-chip bg-primary-fixed/30 text-primary px-6 py-2 rounded-full font-label-md hover:bg-primary-fixed/50 cursor-pointer transition-colors" data-filter="women" data-i18n="filter.women">حقوق المرأة</span>
+<span class="filter-chip bg-primary-fixed/30 text-primary px-6 py-2 rounded-full font-label-md hover:bg-primary-fixed/50 cursor-pointer transition-colors" data-filter="relief" data-i18n="filter.relief">الإغاثة</span>
+<span class="filter-chip bg-primary-fixed/30 text-primary px-6 py-2 rounded-full font-label-md hover:bg-primary-fixed/50 cursor-pointer transition-colors" data-filter="awareness" data-i18n="filter.awareness">التوعية</span>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="projectsGrid">
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="health">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="12.jpg" alt="الوعي الصحي"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.active">نشط</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">favorite</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.health">الصحة</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p1Title">مبادرة رفع الوعي الصحي لدى السيدات</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p1Desc">تعزيز صحة المرأة من خلال حملات توعوية حول الرضاعة الطبيعية والكشف المبكر عن سرطان الثدي، مع توفير فحوصات طبية مجانية للمشاركات.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">groups</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p1Target">السيدات في المناطق المحرومة</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p1Results">فحص أكثر من 2,000 سيدة وتوعية 5,000 مستفيدة</span></div></div>
+</div></div></div>
+
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="women">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="13.jpg" alt="مناهضة العنف"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.active">نشط</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">shield_person</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.women">حقوق المرأة</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p2Title">حملة 16 يومًا لمناهضة العنف ضد المرأة</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p2Desc">تنظيم جلسات توعوية حول العنف ضد المرأة وآثاره الاجتماعية والنفسية، بالتعاون مع الجهات المختصة، بهدف تعزيز حقوق المرأة وحمايتها ونشر ثقافة نبذ العنف.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">groups</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p2Target">النساء والفتيات والمجتمع المحلي</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p2Results">تنفيذ 30+ جلسة توعوية وتأهيل 500 سيدة</span></div></div>
+</div></div></div>
+
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="relief">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="14.jpg" alt="كسوة العيد"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.completed">مكتمل</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">redeem</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.relief">الإغاثة</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p3Title">مبادرة كسوة العيد للأطفال</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p3Desc">توفير ملابس وهدايا العيد للأطفال من الأسر المحتاجة، وإدخال الفرحة إلى قلوبهم، وتعزيز قيم التكافل والتضامن المجتمعي.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">child_care</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p3Target">أطفال الأسر المحتاجة والمعوزة</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p3Results">توزيع كسوة على أكثر من 1,500 طفل سنوياً</span></div></div>
+</div></div></div>
+
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="relief">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="15.jpg" alt="ست الحبايب"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.completed">مكتمل</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">local_florist</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.relief">الإغاثة</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p4Title">مبادرة ست الحبايب</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p4Desc">تكريم الأمهات والمعلمات وتقدير عطائهن من خلال تنظيم فعاليات خاصة وتقديم الهدايا، تقديرًا لدورهن في بناء الأسرة والمجتمع.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">diversity_3</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p4Target">الأمهات والمعلمات في المجتمع المحلي</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p4Results">تكريم أكثر من 300 أم ومعلمة سنوياً</span></div></div>
+</div></div></div>
+
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="women">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="16.jpg" alt="معًا لإنهاء العنف"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.active">نشط</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">diversity_1</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.women">حقوق المرأة</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p5Title">مبادرة معًا لإنهاء العنف ضد المرأة والحد من زواج الأطفال</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p5Desc">رفع الوعي بمخاطر العنف ضد المرأة وزواج الأطفال والزواج القسري، وتمكين النساء والفتيات من خلال نشر المعرفة بحقوقهن وتعزيز فرص التعليم والمشاركة المجتمعية.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">groups</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p5Target">النساء والفتيات والأسر في المجتمعات المعرضة للخطر</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p5Results">توعية 3,000+ فتاة وتقديم استشارات قانونية لـ 400 حالة</span></div></div>
+</div></div></div>
+
+<div class="project-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all flex flex-col border-t-4 border-t-primary" data-category="awareness">
+<div class="h-56 w-full relative overflow-hidden"><img class="w-full h-full object-cover project-img" src="https://images.unsplash.com/photo-1584634731339-252c581abfc5?w=600&h=400&fit=crop" alt="لسلامتك البس كمامتك"/><div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded text-label-sm uppercase" data-i18n="status.completed">مكتمل</div></div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:'FILL' 1;">health_and_safety</span><span class="font-label-sm text-primary uppercase tracking-wider" data-i18n="filter.awareness">التوعية</span></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-3" data-i18n="projects.p6Title">مبادرة لسلامتك البس كمامتك</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 leading-relaxed" data-i18n="projects.p6Desc">نشر الوعي الصحي وتعزيز السلوكيات الوقائية من خلال توزيع الكمامات والمعقمات، وتشجيع أفراد المجتمع على اتباع الإجراءات الصحية للحد من انتشار الأمراض.</p>
+<div class="space-y-4 border-t border-outline-variant pt-6 mt-auto">
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">public</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.target">الفئة المستهدفة:</span><span class="font-body-md text-secondary" data-i18n="projects.p6Target">أفراد المجتمع في المناطق الأكثر احتياجاً</span></div></div>
+<div class="flex items-start gap-3"><span class="material-symbols-outlined text-primary text-xl">trending_up</span><div><span class="block font-label-md text-on-surface" data-i18n="projects.results">النتائج:</span><span class="font-body-md text-secondary" data-i18n="projects.p6Results">توزيع 50,000 كمامة و20,000 معقم ومشاركة 10,000 شخص في حملات التوعية</span></div></div>
+</div></div></div>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-24">
+<div class="bg-primary-container p-8 md:p-12 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8 text-on-primary-container">
+<div class="text-center md:text-right">
+<h2 class="font-headline-lg text-headline-lg mb-2 text-white" data-i18n="projects.ctaTitle">هل تود المساهمة في مشاريعنا؟</h2>
+<p class="font-body-lg text-body-lg opacity-90" data-i18n="projects.ctaDesc">دعمك اليوم يعني حياة أفضل للآلاف غداً. انضم إلينا كشريك أو متبرع.</p>
+</div>
+<div class="flex gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-initial border border-white/50 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-colors cursor-pointer" onclick="openModal('join')" data-i18n="projects.ctaContact">تواصل معنا</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-md text-headline-md text-on-surface font-bold mb-4">ISNAD International Center</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6 leading-relaxed" data-i18n="footer.desc">نحن مؤسسة دولية تهدف لتعزيز صمود المجتمعات عبر برامج تنموية متكاملة وحلول ابتكارية للتحديات العالمية.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider" data-i18n="footer.quickLinks">روابط سريعة</h4>
+<a class="font-body-md text-on-surface-variant hover:underline" href="projects.html" data-i18n="footer.success">قصص النجاح</a>
+<a class="font-body-md text-on-surface-variant hover:underline" href="about.html" data-i18n="footer.gallery">معرض الصور</a>
+<a class="font-body-md text-on-surface-variant hover:underline" href="contact.html" data-i18n="footer.volunteer">التطوع</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider" data-i18n="footer.legal">قانوني</h4>
+<a class="font-body-md text-on-surface-variant hover:underline" href="#" data-i18n="footer.privacy">سياسة الخصوصية</a>
+<a class="font-body-md text-on-surface-variant hover:underline" href="#" data-i18n="footer.terms">شروط الخدمة</a>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p class="font-label-sm text-on-surface-variant" data-i18n="footer.rights">© 2024 ISNAD International Center. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</div>
+</footer>
+
+<button class="back-to-top fixed bottom-6 left-6 z-50 w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg cursor-pointer" id="backToTop" aria-label="العودة إلى الأعلى">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;">arrow_upward</span>
+</button>
+
+<script>
+(function() {
+    var currentLang = 'ar';
+    var translations = {
+        ar: {
+            "nav.home": "الرئيسية", "nav.about": "من نحن", "nav.programs": "البرامج",
+            "nav.projects": "المشاريع", "nav.contact": "اتصل بنا",
+            "btn.joinUs": "انضم إلينا",
+            "modal.joinTitle": "انضم إلى عائلة إسناد", "modal.joinDesc": "اختر نوع العضوية التي تناسب شغفك وكن جزءاً من التغيير.",
+            "modal.typeVolunteer": "متطوع", "modal.typePartner": "شريك", "modal.typeAmbassador": "سفير",
+            "modal.areaInterest": "مجال الاهتمام", "modal.areaHealth": "الصحة", "modal.areaEdu": "التعليم", "modal.areaEnv": "البيئة", "modal.areaRelief": "الإغاثة",
+            "modal.agreeTerms": "أوافق على سياسة الخصوصية و شروط الاستخدام", "modal.joinBtn": "إرسال الطلب",
+            "projects.heroTitle": "مشاريعنا الاستراتيجية",
+            "projects.heroDesc": "مبادراتنا تركز على تمكين المرأة والصحة العامة والتوعية المجتمعية، لتحقيق تأثير مستدام في حياة الأفراد والمجتمعات.",
+            "filter.all": "الكل", "filter.health": "الصحة", "filter.women": "حقوق المرأة", "filter.relief": "الإغاثة", "filter.awareness": "التوعية",
+            "status.active": "نشط", "status.completed": "مكتمل",
+            "projects.target": "الفئة المستهدفة:", "projects.results": "النتائج:",
+            "projects.p1Title": "مبادرة رفع الوعي الصحي لدى السيدات",
+            "projects.p1Desc": "تعزيز صحة المرأة من خلال حملات توعوية حول الرضاعة الطبيعية والكشف المبكر عن سرطان الثدي، مع توفير فحوصات طبية مجانية للمشاركات.",
+            "projects.p1Target": "السيدات في المناطق المحرومة", "projects.p1Results": "فحص أكثر من 2,000 سيدة وتوعية 5,000 مستفيدة",
+            "projects.p2Title": "حملة 16 يومًا لمناهضة العنف ضد المرأة",
+            "projects.p2Desc": "تنظيم جلسات توعوية حول العنف ضد المرأة وآثاره الاجتماعية والنفسية، بالتعاون مع الجهات المختصة.",
+            "projects.p2Target": "النساء والفتيات والمجتمع المحلي", "projects.p2Results": "تنفيذ 30+ جلسة توعوية وتأهيل 500 سيدة",
+            "projects.p3Title": "مبادرة كسوة العيد للأطفال",
+            "projects.p3Desc": "توفير ملابس وهدايا العيد للأطفال من الأسر المحتاجة وإدخال الفرحة إلى قلوبهم.",
+            "projects.p3Target": "أطفال الأسر المحتاجة والمعوزة", "projects.p3Results": "توزيع كسوة على أكثر من 1,500 طفل سنوياً",
+            "projects.p4Title": "مبادرة ست الحبايب",
+            "projects.p4Desc": "تكريم الأمهات والمعلمات وتقدير عطائهن من خلال فعاليات خاصة وهدايا.",
+            "projects.p4Target": "الأمهات والمعلمات في المجتمع المحلي", "projects.p4Results": "تكريم أكثر من 300 أم ومعلمة سنوياً",
+            "projects.p5Title": "مبادرة معًا لإنهاء العنف ضد المرأة والحد من زواج الأطفال",
+            "projects.p5Desc": "رفع الوعي بمخاطر العنف ضد المرأة وزواج الأطفال والزواج القسري وتمكين النساء والفتيات.",
+            "projects.p5Target": "النساء والفتيات والأسر في المجتمعات المعرضة للخطر", "projects.p5Results": "توعية 3,000+ فتاة وتقديم استشارات قانونية لـ 400 حالة",
+            "projects.p6Title": "مبادرة لسلامتك البس كمامتك",
+            "projects.p6Desc": "نشر الوعي الصحي وتعزيز السلوكيات الوقائية من خلال توزيع الكمامات والمعقمات.",
+            "projects.p6Target": "أفراد المجتمع في المناطق الأكثر احتياجاً", "projects.p6Results": "توزيع 50,000 كمامة و20,000 معقم ومشاركة 10,000 شخص",
+            "projects.ctaTitle": "هل تود المساهمة في مشاريعنا؟",
+            "projects.ctaDesc": "دعمك اليوم يعني حياة أفضل للآلاف غداً.",
+            "projects.ctaContact": "تواصل معنا",
+            "footer.desc": "نحن مؤسسة دولية تهدف لتعزيز صمود المجتمعات عبر برامج تنموية متكاملة.",
+            "footer.quickLinks": "روابط سريعة", "footer.success": "قصص النجاح", "footer.gallery": "معرض الصور", "footer.volunteer": "التطوع",
+            "footer.legal": "قانوني", "footer.privacy": "سياسة الخصوصية", "footer.terms": "شروط الخدمة",
+            "footer.rights": "© 2024 ISNAD International Center. جميع الحقوق محفوظة."
+        },
+        en: {
+            "nav.home": "Home", "nav.about": "About Us", "nav.programs": "Programs",
+            "nav.projects": "Projects", "nav.contact": "Contact",
+            "btn.joinUs": "Join Us",
+            "modal.joinTitle": "Join the ISNAD Family", "modal.joinDesc": "Choose the membership type that suits your passion and be part of the change.",
+            "modal.typeVolunteer": "Volunteer", "modal.typePartner": "Partner", "modal.typeAmbassador": "Ambassador",
+            "modal.areaInterest": "Field of Interest", "modal.areaHealth": "Health", "modal.areaEdu": "Education", "modal.areaEnv": "Environment", "modal.areaRelief": "Relief",
+            "modal.agreeTerms": "I agree to the Privacy Policy and Terms of Service", "modal.joinBtn": "Submit Request",
+            "projects.heroTitle": "Our Strategic Projects",
+            "projects.heroDesc": "Our initiatives focus on women's empowerment, public health, and community awareness to create a sustainable impact.",
+            "filter.all": "All", "filter.health": "Health", "filter.women": "Women's Rights", "filter.relief": "Relief", "filter.awareness": "Awareness",
+            "status.active": "Active", "status.completed": "Completed",
+            "projects.target": "Target Group:", "projects.results": "Results:",
+            "projects.p1Title": "Health Awareness Initiative for Women",
+            "projects.p1Desc": "Enhancing women's health through awareness campaigns on breastfeeding and early breast cancer detection, with free medical check-ups.",
+            "projects.p1Target": "Women in underserved areas", "projects.p1Results": "Examined over 2,000 women and educated 5,000 beneficiaries",
+            "projects.p2Title": "16 Days Campaign to End Violence Against Women",
+            "projects.p2Desc": "Organizing awareness sessions on violence against women and its social and psychological impacts.",
+            "projects.p2Target": "Women, girls and local community", "projects.p2Results": "Implemented 30+ awareness sessions and rehabilitated 500 women",
+            "projects.p3Title": "Eid Clothing Initiative for Children",
+            "projects.p3Desc": "Providing Eid clothes and gifts for children from needy families to bring joy to their hearts.",
+            "projects.p3Target": "Children from needy families", "projects.p3Results": "Distributed clothing to over 1,500 children annually",
+            "projects.p4Title": "Sit Al Habayeb Initiative",
+            "projects.p4Desc": "Honoring mothers and teachers through special events and gifts in appreciation of their role.",
+            "projects.p4Target": "Mothers and teachers in the local community", "projects.p4Results": "Honored over 300 mothers and teachers annually",
+            "projects.p5Title": "Together to End Violence Against Women and Child Marriage",
+            "projects.p5Desc": "Raising awareness about the risks of violence against women, child marriage, and forced marriage.",
+            "projects.p5Target": "Women, girls and families in at-risk communities", "projects.p5Results": "Educated 3,000+ girls and provided legal consultations for 400 cases",
+            "projects.p6Title": "For Your Safety, Wear a Mask",
+            "projects.p6Desc": "Spreading health awareness and promoting preventive behaviors through distributing masks and sanitizers.",
+            "projects.p6Target": "Community members in most needy areas", "projects.p6Results": "Distributed 50,000 masks and 20,000 sanitizers, engaged 10,000 people",
+            "projects.ctaTitle": "Would You Like to Contribute to Our Projects?",
+            "projects.ctaDesc": "Your support today means a better life for thousands tomorrow.",
+            "projects.ctaContact": "Contact Us",
+            "footer.desc": "We are an international organization aiming to strengthen community resilience through integrated development programs.",
+            "footer.quickLinks": "Quick Links", "footer.success": "Success Stories", "footer.gallery": "Gallery", "footer.volunteer": "Volunteer",
+            "footer.legal": "Legal", "footer.privacy": "Privacy Policy", "footer.terms": "Terms of Service",
+            "footer.rights": "© 2024 ISNAD International Center. All rights reserved."
+        }
+    };
+
+    // المودال
+    window.openModal = function() {
+        document.getElementById('modalBackdrop').classList.add('active');
+        document.getElementById('actionModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+    window.closeModal = function() {
+        document.getElementById('modalBackdrop').classList.remove('active');
+        document.getElementById('actionModal').classList.remove('active');
+        document.body.style.overflow = '';
+    };
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+
+    // تبديل حقول العضوية
+    document.querySelectorAll('input[name="membership"]').forEach(function(r) {
+        r.addEventListener('change', function() {
+            document.getElementById('volunteerFields').classList.add('hidden');
+            document.getElementById('partnerFields').classList.add('hidden');
+            document.getElementById('ambassadorFields').classList.add('hidden');
+            if (this.value === 'volunteer') document.getElementById('volunteerFields').classList.remove('hidden');
+            if (this.value === 'partner') document.getElementById('partnerFields').classList.remove('hidden');
+            if (this.value === 'ambassador') document.getElementById('ambassadorFields').classList.remove('hidden');
+            var map = currentLang === 'en' ? { volunteer: 'Volunteer', partner: 'Partner', ambassador: 'Ambassador' } : { volunteer: 'متطوع', partner: 'شريك', ambassador: 'سفير' };
+            document.getElementById('hiddenMembershipType').value = map[this.value] || this.value;
+        });
+    });
+
+    // إرسال الفورم عبر FormSubmit
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+        if (!document.getElementById('agreeTerms').checked) {
+            e.preventDefault();
+            showToast(currentLang === 'ar' ? 'يرجى الموافقة على سياسة الخصوصية وشروط الاستخدام' : 'Please agree to the Privacy Policy and Terms of Use');
+            return;
+        }
+        var selectedType = document.querySelector('input[name="membership"]:checked').value;
+        document.getElementById('hiddenMembershipType').value = { volunteer: 'متطوع', partner: 'شريك', ambassador: 'سفير' }[selectedType];
+        if (selectedType === 'volunteer') { removeHiddenFields(['partnerFields', 'ambassadorFields']); renameFields('vol'); }
+        else if (selectedType === 'partner') { removeHiddenFields(['volunteerFields', 'ambassadorFields']); renameFields('org'); }
+        else if (selectedType === 'ambassador') { removeHiddenFields(['volunteerFields', 'partnerFields']); renameFields('amb'); }
+        document.querySelectorAll('input[name="membership"]').forEach(function(r) { r.remove(); });
+    });
+
+    function removeHiddenFields(fieldIds) {
+        fieldIds.forEach(function(id) {
+            var c = document.getElementById(id);
+            if (c) c.querySelectorAll('input, select, textarea').forEach(function(inp) { inp.remove(); });
+        });
+    }
+    function renameFields(prefix) {
+        var m = {
+            'vol': { volName: 'الاسم الكامل', volEmail: 'البريد الإلكتروني', volPhone: 'رقم الهاتف', volArea: 'مجال الاهتمام', volWhy: 'سبب الانضمام' },
+            'org': { orgName: 'اسم المؤسسة', orgEmail: 'البريد الرسمي', orgWeb: 'الموقع الإلكتروني', orgNote: 'نبذة عن الشراكة' },
+            'amb': { ambName: 'الاسم الكامل', ambEmail: 'البريد الإلكتروني', ambSpecialty: 'مجال التخصص', ambBio: 'الخبرات والمهارات' }
+        };
+        var map = m[prefix]; if (!map) return;
+        Object.keys(map).forEach(function(id) { var el = document.getElementById(id); if (el) el.name = map[id]; });
+    }
+
+    function showToast(message) {
+        var ex = document.querySelector('.isnad-toast'); if (ex) ex.remove();
+        var t = document.createElement('div');
+        t.className = 'isnad-toast fixed bottom-24 left-1/2 -translate-x-1/2 z-[200] bg-on-surface text-surface px-6 py-3 rounded-xl shadow-2xl font-body-md text-sm max-w-sm text-center';
+        t.textContent = message; document.body.appendChild(t);
+        setTimeout(function() { t.style.opacity = '0'; t.style.transform = 'translate(-50%, 20px)'; t.style.transition = 'all 0.3s ease'; setTimeout(function() { t.remove(); }, 300); }, 3200);
+    }
+
+    // اللغة
+    function setLanguage(lang) {
+        if (!translations[lang]) return; currentLang = lang; localStorage.setItem('isnad_lang', lang);
+        var html = document.documentElement, body = document.body; body.classList.add('lang-switching');
+        if (lang === 'en') { html.setAttribute('dir', 'ltr'); html.setAttribute('lang', 'en'); body.style.fontFamily = "'Manrope', 'Noto Kufi Arabic', sans-serif"; }
+        else { html.setAttribute('dir', 'rtl'); html.setAttribute('lang', 'ar'); body.style.fontFamily = "'Noto Kufi Arabic', 'Manrope', sans-serif"; }
+        document.querySelectorAll('[data-i18n]').forEach(function(el) { var k = el.getAttribute('data-i18n'); if (translations[lang][k]) el.textContent = translations[lang][k]; });
+        var lb = document.getElementById('langBtn'); if (lb) lb.textContent = lang === 'ar' ? 'EN' : 'عربي';
+        document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold'); l.classList.add('text-secondary'); if (l.getAttribute('href') === 'projects.html') { l.classList.remove('text-secondary'); l.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold'); } });
+        document.title = lang === 'en' ? 'Projects | ISNAD International Center' : 'المشاريع | مركز إسناد الدولي';
+        var volArea = document.getElementById('volArea'); if (volArea) { var fo = volArea.querySelector('option:first-child'); if (fo) fo.textContent = translations[lang]['modal.areaInterest'] || 'مجال الاهتمام'; }
+        setTimeout(function() { body.classList.remove('lang-switching'); }, 250);
+    }
+    window.setLanguage = setLanguage;
+    var saved = localStorage.getItem('isnad_lang'); if (saved && translations[saved]) setLanguage(saved);
+
+    // القائمة المتنقلة (hamburger)
+    var hamburgerBtn = document.getElementById('hamburgerBtn');
+    var mobileMenu = document.getElementById('mobileMenu');
+    var menuOverlay = document.getElementById('menuOverlay');
+    function toggleMenu() {
+        var isOpen = mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open'); hamburgerBtn.classList.toggle('active');
+        menuOverlay.classList.toggle('active');
+        document.body.style.overflow = isOpen ? '' : 'hidden';
+        hamburgerBtn.setAttribute('aria-expanded', !isOpen);
+    }
+    hamburgerBtn.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu);
+    document.querySelectorAll('#mobileMenu a').forEach(function(l) { l.addEventListener('click', function() { if (mobileMenu.classList.contains('open')) toggleMenu(); }); });
+
+    // فلتر المشاريع
+    document.querySelectorAll('.filter-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+            document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('bg-primary', 'text-on-primary'); c.classList.add('bg-primary-fixed/30', 'text-primary'); });
+            this.classList.remove('bg-primary-fixed/30', 'text-primary'); this.classList.add('bg-primary', 'text-on-primary');
+            var filter = this.getAttribute('data-filter');
+            document.querySelectorAll('.project-card').forEach(function(card) {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) { card.style.display = 'flex'; card.style.opacity = '0'; card.style.transform = 'translateY(20px)'; setTimeout(function() { card.style.transition = 'all 0.4s ease'; card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50); }
+                else { card.style.display = 'none'; }
+            });
+        });
+    });
+
+    // زر العودة للأعلى
+    var btt = document.getElementById('backToTop'); var hdr = document.querySelector('header'); var st = false;
+    window.addEventListener('scroll', function() { if (!st) { window.requestAnimationFrame(function() { var y = window.scrollY; if (y > 600) btt.classList.add('visible'); else btt.classList.remove('visible'); if (y > 50) { hdr.classList.add('shadow-md'); hdr.style.backgroundColor = 'rgba(248,249,250,0.95)'; hdr.style.backdropFilter = 'blur(8px)'; } else { hdr.classList.remove('shadow-md'); hdr.style.backgroundColor = ''; hdr.style.backdropFilter = 'none'; } st = false; }); st = true; } });
+    btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // دوران اللوغو
+    window.spinLogo = function(e) { if (e) e.preventDefault(); var w = document.getElementById('logoWrapper'); if (w && !w.classList.contains('spinning')) { w.classList.add('spinning'); setTimeout(function() { w.classList.remove('spinning'); }, 1100); } };
+
+    // Escape
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeModal(); if (mobileMenu.classList.contains('open')) toggleMenu(); } });
+})();
+</script>
+</body>
+</html>

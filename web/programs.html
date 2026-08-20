@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>البرامج والخدمات | مركز إسناد الدولي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c6c6c7", "inverse-primary": "#ffaedb", "on-primary-container": "#ffaada", "on-secondary-fixed": "#1a1c1c", "surface": "#f8f9fa", "on-tertiary-fixed-variant": "#474747", "tertiary-fixed-dim": "#c8c6c6", "on-secondary-fixed-variant": "#454747", "surface-dim": "#d9dadb", "surface-bright": "#f8f9fa", "primary-container": "#8a2b6b", "outline": "#85727b", "outline-variant": "#d8c0ca", "surface-container-low": "#f3f4f5", "primary": "#6d0f52", "error": "#ba1a1a", "on-primary": "#ffffff", "surface-variant": "#e1e3e4", "secondary": "#5d5f5f", "on-primary-fixed-variant": "#7d2060", "surface-tint": "#9b3979", "tertiary-fixed": "#e4e2e2", "on-surface-variant": "#53424a", "secondary-container": "#dfe0e0", "background": "#f8f9fa", "inverse-on-surface": "#f0f1f2", "error-container": "#ffdad6", "on-tertiary-fixed": "#1b1c1c", "secondary-fixed": "#e2e2e2", "inverse-surface": "#2e3132", "on-secondary-container": "#616363", "on-error-container": "#93000a", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "tertiary-container": "#515151", "primary-fixed": "#ffd8eb", "tertiary": "#3a3a3a", "surface-container-high": "#e7e8e9", "on-tertiary": "#ffffff", "primary-fixed-dim": "#ffaedb", "on-surface": "#191c1d", "on-error": "#ffffff", "surface-container": "#edeeef", "on-primary-fixed": "#3c002b", "on-tertiary-container": "#c5c4c3", "on-background": "#191c1d", "surface-container-highest": "#e1e3e4"
+            },
+            "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+            "spacing": { "container-max": "1280px", "base": "8px", "gutter": "24px", "margin-mobile": "16px", "margin-desktop": "64px" },
+            "fontFamily": { "headline-lg": ["Noto Kufi Arabic", "sans-serif"], "label-md": ["Noto Kufi Arabic", "sans-serif"], "body-lg": ["Noto Kufi Arabic", "sans-serif"], "headline-md": ["Noto Kufi Arabic", "sans-serif"], "display-lg": ["Noto Kufi Arabic", "sans-serif"] }
+          },
+        },
+      }
+</script>
+<style>
+    body { font-family: 'Noto Kufi Arabic', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .program-card:hover .program-image { transform: scale(1.05); }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    .mobile-menu.slide-left { transform: translateX(-100%); }
+    .mobile-menu.active { transform: translateX(0); }
+    #backToTop { opacity: 0; visibility: hidden; transform: translateY(16px); transition: all 0.35s ease; }
+    #backToTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #backToTop:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(109, 15, 82, 0.4); }
+    [data-i18n] { transition: opacity 0.2s ease; }
+    .lang-switching [data-i18n] { opacity: 0; }
+    .modal-backdrop { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,0.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; visibility:hidden; transition:all 0.3s ease; }
+    .modal-backdrop.active { opacity:1; visibility:visible; }
+    .modal-panel { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(0.9); z-index:101; width:90%; max-width:540px; max-height:90vh; overflow-y:auto; background:white; border-radius:1.5rem; box-shadow:0 25px 60px rgba(0,0,0,0.15); opacity:0; visibility:hidden; transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+    .modal-panel.active { opacity:1; visibility:visible; transform:translate(-50%,-50%) scale(1); }
+    .form-field { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .form-field:focus { border-color: #8A2B6B; box-shadow: 0 0 0 3px rgba(138,43,107,0.15); outline:none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; display: inline-block; }
+
+    .isnad-toast {
+        animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes toastIn {
+        0% { opacity: 0; transform: translate(-50%, 20px); }
+        100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .logo-spin-wrapper {
+        display: inline-block;
+        cursor: pointer;
+        perspective: 600px;
+        position: relative;
+    }
+    .logo-spin-wrapper img {
+        transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    .logo-spin-wrapper:hover img {
+        box-shadow: 0 0 0 4px rgba(109, 15, 82, 0.15), 0 8px 24px rgba(109, 15, 82, 0.2);
+    }
+    .logo-spin-wrapper.spinning img {
+        animation: logoSpin3D 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes logoSpin3D {
+        0%   { transform: rotateY(0deg) scale(1); }
+        50%  { transform: rotateY(180deg) scale(0.9); }
+        100% { transform: rotateY(360deg) scale(1); }
+    }
+    .logo-spin-wrapper.spinning::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 9999px;
+        background: conic-gradient(from 0deg, transparent, rgba(109, 15, 82, 0.3), transparent, rgba(155, 57, 121, 0.2), transparent);
+        animation: glowRotate 1s linear forwards;
+        z-index: -1;
+    }
+    @keyframes glowRotate {
+        0%   { opacity: 0; transform: rotate(0deg); }
+        30%  { opacity: 1; }
+        100% { opacity: 0; transform: rotate(360deg); }
+    }
+</style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<div class="modal-backdrop" id="modalBackdrop"></div>
+
+<div class="modal-panel" id="actionModal">
+    <button onclick="closeModal()" class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 cursor-pointer z-10 w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+        <span class="material-symbols-outlined text-3xl">close</span>
+    </button>
+    <div class="p-6 md:p-8 pt-10">
+        <!-- فورم الانضمام فقط - مربوط بـ FormSubmit -->
+        <form id="joinForm" action="https://formsubmit.co/Projects@isnadintel.org" method="POST">
+            <input type="hidden" name="_subject" value="طلب انضمام جديد - مركز إسناد الدولي"/>
+            <input type="hidden" name="_captcha" value="false"/>
+            <input type="hidden" name="_template" value="table"/>
+            <input type="hidden" name="_next" value=""/>
+            <input type="hidden" name="نوع العضوية" id="hiddenMembershipType" value="متطوع"/>
+
+            <h3 class="font-headline-md text-primary mb-2" data-i18n="modal.joinTitle">انضم إلى عائلة إسناد</h3>
+            <p class="font-body-md text-secondary mb-6" data-i18n="modal.joinDesc">اختر نوع العضوية التي تناسب شغفك وكن جزءاً من التغيير.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input type="radio" name="membership" value="volunteer" class="hidden peer" checked/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">volunteer_activism</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typeVolunteer">متطوع</span>
+                </label>
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center">
+                    <input type="radio" name="membership" value="partner" class="hidden peer"/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">handshake</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typePartner">شريك</span>
+                </label>
+                <label class="membership-type border-2 border-outline-variant rounded-xl p-4 cursor-pointer hover:border-primary transition-all text-center">
+                    <input type="radio" name="membership" value="ambassador" class="hidden peer"/>
+                    <span class="material-symbols-outlined text-3xl text-secondary mb-2 block">campaign</span>
+                    <span class="font-label-md text-on-surface block" data-i18n="modal.typeAmbassador">سفير</span>
+                </label>
+            </div>
+
+            <!-- حقول المتطوع -->
+            <div class="mb-6" id="volunteerFields">
+                <div class="space-y-4">
+                    <input type="text" id="volName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="الاسم الكامل" data-i18n-placeholder="modal.namePh" required/>
+                    <input type="email" id="volEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="بريدك الإلكتروني" data-i18n-placeholder="modal.emailPh" required/>
+                    <input type="tel" id="volPhone" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="رقم الهاتف" data-i18n-placeholder="modal.phonePh" required/>
+                    <select id="volArea" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md appearance-none cursor-pointer bg-white" required>
+                        <option value="" disabled selected data-i18n="modal.areaInterest">مجال الاهتمام</option>
+                        <option value="الصحة" data-i18n="modal.areaHealth">الصحة</option>
+                        <option value="التعليم" data-i18n="modal.areaEdu">التعليم</option>
+                        <option value="البيئة" data-i18n="modal.areaEnv">البيئة</option>
+                        <option value="الإغاثة" data-i18n="modal.areaRelief">الإغاثة</option>
+                    </select>
+                    <textarea id="volWhy" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="لماذا تريد الانضمام إلينا؟ (اختياري)" data-i18n-placeholder="modal.whyJoinPh"></textarea>
+                </div>
+            </div>
+
+            <!-- حقول الشريك -->
+            <div class="mb-6 hidden" id="partnerFields">
+                <div class="space-y-4">
+                    <input type="text" id="orgName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="اسم المؤسسة / المنظمة" data-i18n-placeholder="modal.orgNamePh" required/>
+                    <input type="email" id="orgEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="البريد الرسمي" data-i18n-placeholder="modal.orgEmailPh" required/>
+                    <input type="url" id="orgWeb" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="الموقع الإلكتروني" data-i18n-placeholder="modal.orgWebPh"/>
+                    <textarea id="orgNote" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="نبذة عن الشراكة المقترحة (اختياري)" data-i18n-placeholder="modal.partnershipNotePh"></textarea>
+                </div>
+            </div>
+
+            <!-- حقول السفير -->
+            <div class="mb-6 hidden" id="ambassadorFields">
+                <div class="space-y-4">
+                    <input type="text" id="ambName" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="الاسم الكامل" data-i18n-placeholder="modal.namePh" required/>
+                    <input type="email" id="ambEmail" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md text-left" dir="ltr" placeholder="بريدك الإلكتروني" data-i18n-placeholder="modal.emailPh" required/>
+                    <input type="text" id="ambSpecialty" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md" placeholder="مجال التخصص" data-i18n-placeholder="modal.specialtyPh" required/>
+                    <textarea id="ambBio" class="form-field w-full px-4 py-3 rounded-xl border border-outline-variant font-body-md resize-none" rows="3" placeholder="خبراتك ومهاراتك (اختياري)" data-i18n-placeholder="modal.bioPh"></textarea>
+                </div>
+            </div>
+
+            <label class="flex items-start gap-3 mb-6 cursor-pointer">
+                <input type="checkbox" id="agreeTerms" class="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary cursor-pointer" required/>
+                <span class="font-label-sm text-secondary" data-i18n="modal.agreeTerms">أوافق على <a href="#" class="text-primary underline hover:no-underline">سياسة الخصوصية</a> و <a href="#" class="text-primary underline hover:no-underline">شروط الاستخدام</a></span>
+            </label>
+            <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-headline-md hover:opacity-90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/25 cursor-pointer" id="joinSubmitBtn">
+                <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">how_to_reg</span>
+                <span data-i18n="modal.joinBtn">إرسال الطلب</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-primary flex flex-col justify-center items-center gap-8 lg:hidden">
+    <button id="closeMenuBtn" class="absolute top-6 left-6 text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors cursor-pointer"><span class="material-symbols-outlined text-4xl">close</span></button>
+    <a class="text-2xl text-white/80 hover:text-white transition-colors" href="index.html" data-i18n="nav.home">الرئيسية</a>
+    <a class="text-2xl text-white/80 hover:text-white transition-colors" href="about.html" data-i18n="nav.about">من نحن</a>
+    <a class="text-2xl text-white font-bold hover:text-primary-fixed transition-colors" href="programs.html" data-i18n="nav.programs">البرامج</a>
+    <a class="text-2xl text-white/80 hover:text-white transition-colors" href="projects.html" data-i18n="nav.projects">المشاريع</a>
+    <a class="text-2xl text-white/80 hover:text-white transition-colors" href="contact.html" data-i18n="nav.contact">اتصل بنا</a>
+    <div class="flex gap-4 mt-8">
+        <a class="border-2 border-white text-white px-6 py-2 rounded-lg font-bold hover:bg-white hover:text-primary transition-all cursor-pointer" href="javascript:void(0)" onclick="openModal('join')" data-i18n="btn.joinUs">انضم إلينا</a>
+    </div>
+</div>
+
+<button id="backToTop" class="fixed bottom-8 left-8 z-50 bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center hover:bg-primary-container transition-all cursor-pointer">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;">keyboard_arrow_up</span>
+</button>
+
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex items-center gap-3 flex-shrink-0">
+        <div class="logo-spin-wrapper" id="logoWrapper" onclick="spinLogo(event)" title="اضغط للدوران">
+            <a href="index.html" onclick="event.preventDefault()"><img src="logo.png" alt="ISNAD Logo" class="h-12 w-12 md:h-14 md:w-14 object-cover rounded-full border-2 border-primary/20 shadow-sm"></a>
+        </div>
+        <div class="hidden sm:block">
+            <span class="font-headline-md font-bold text-primary block leading-tight">ISNAD</span>
+            <span class="text-xs text-secondary font-label-sm">International Center</span>
+        </div>
+    </div>
+    <nav class="hidden md:flex gap-8 items-center">
+        <a class="nav-link font-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="index.html" data-i18n="nav.home">Home</a>
+        <a class="nav-link font-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="about.html" data-i18n="nav.about">About Us</a>
+        <a class="nav-link font-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1 font-bold" href="programs.html" data-i18n="nav.programs">Programs</a>
+        <a class="nav-link font-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="projects.html" data-i18n="nav.projects">Projects</a>
+        <a class="nav-link font-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+        <button id="langBtn" onclick="setLanguage(localStorage.getItem('isnad_lang') === 'en' ? 'ar' : 'en')" class="px-3 py-1.5 border-2 border-primary text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-white transition-all cursor-pointer min-w-[44px]">EN</button>
+        <button class="hidden sm:inline-block border border-primary text-primary px-5 py-2 rounded-full font-label-md hover:bg-primary hover:text-on-primary transition-all cursor-pointer" onclick="openModal('join')" data-i18n="btn.joinUs">Join Us</button>
+        <button id="menuBtn" class="md:hidden w-11 h-11 flex items-center justify-center rounded-lg hover:bg-primary-fixed/30 transition-colors cursor-pointer text-primary"><span class="material-symbols-outlined text-3xl">menu</span></button>
+    </div>
+</div>
+</header>
+
+<main class="pt-32 pb-24">
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-24 text-center">
+<span class="text-primary font-label-md tracking-widest uppercase mb-4 block" data-i18n="hero.badge">تأثيرنا المستدام</span>
+<h1 class="font-display-lg text-primary mb-6 leading-tight" data-i18n="hero.title">البرامج والخدمات التنموية</h1>
+<p class="font-body-lg text-secondary max-w-3xl mx-auto" data-i18n="hero.desc">نحن في مركز إسناد نؤمن بأن التغيير الحقيقي يبدأ من تمكين الأفراد والمجتمعات. صُممت برامجنا لتوفير حلول شاملة ومستدامة للتحديات المعاصرة.</p>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+
+    <div class="md:col-span-8 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row shadow-sm transition-all duration-300 hover:shadow-lg">
+        <div class="md:w-1/2 overflow-hidden h-64 md:h-full"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('7.jpg')"></div></div>
+        <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center border-t md:border-t-0 md:border-r border-primary/10 border-t-4 md:border-t-0 md:border-r-4 border-primary">
+            <span class="text-primary font-label-sm mb-2 block" data-i18n="programs.social">التمكين الاجتماعي</span>
+            <h3 class="font-headline-lg text-primary mb-4" data-i18n="programs.womenTitle">تمكين المرأة</h3>
+            <p class="font-body-md text-secondary mb-6 leading-relaxed" data-i18n="programs.womenDesc">نهدف إلى تزويد النساء بالمهارات اللازمة والقيادة الفعالة للمشاركة في صنع القرار وتطوير مجتمعاتهن اقتصادياً واجتماعياً من خلال برامج توعوية وتدريبية مكثفة.</p>
+        </div>
+    </div>
+
+    <div class="md:col-span-4 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 hover:shadow-lg border-t-4 border-primary">
+        <div class="h-48 overflow-hidden"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('8.jpg')"></div></div>
+        <div class="p-8">
+            <h3 class="font-headline-md text-primary mb-3" data-i18n="programs.econTitle">التمكين الاقتصادي</h3>
+            <p class="font-body-md text-secondary mb-4 leading-relaxed" data-i18n="programs.econDesc">خلق فرص مستدامة لتحسين الدخل وتطوير سبل العيش للأسر المحتاجة.</p>
+        </div>
+    </div>
+
+    <div class="md:col-span-4 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 hover:shadow-lg border-t-4 border-primary">
+        <div class="h-48 overflow-hidden"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjnn5de7ZeLluQVel8Y0JVLQR1Vkp8a6ZoyON70OERfhlFTQyP1DSnwih26dhfNBKGhodZ2zVuSJkcoQP51ckW4WtqUUBBYF54dJd6dBbp2sW5QuLPa1BKL-OrMbvmtxHGtY96eCzkIUWBJ89pwkfE7YO87Yh_3dgFrEz0iTPthHNJDcYzagfmY71StYtMw8ODu2ZAR1MggZ0FdtVIzNmuKkBZklXgEnc75y5B62QvV5ji-QrxRfSjEbv9H-3YY-ugfReCHTDxct4')"></div></div>
+        <div class="p-8">
+            <h3 class="font-headline-md text-primary mb-3" data-i18n="programs.entreTitle">ريادة الأعمال</h3>
+            <p class="font-body-md text-secondary mb-4 leading-relaxed" data-i18n="programs.entreDesc">دعم المبتكرين وأصحاب المشاريع الناشئة من خلال الاحتضان والإرشاد التقني والمالي.</p>
+        </div>
+    </div>
+
+    <div class="md:col-span-8 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col md:flex-row-reverse shadow-sm transition-all duration-300 hover:shadow-lg">
+        <div class="md:w-1/2 overflow-hidden h-64 md:h-full"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('9m.jpg')"></div></div>
+        <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center border-t md:border-t-0 md:border-l border-primary/10 border-t-4 md:border-t-0 md:border-l-4 border-primary">
+            <span class="text-primary font-label-sm mb-2 block" data-i18n="programs.proGrowth">النمو المهني</span>
+            <h3 class="font-headline-lg text-primary mb-4" data-i18n="programs.trainTitle">التدريب وبناء القدرات</h3>
+            <p class="font-body-md text-secondary mb-6 leading-relaxed" data-i18n="programs.trainDesc">برامج متخصصة لرفع كفاءة الأفراد والمؤسسات، نركز فيها على المهارات الرقمية، القيادة، والإدارة الفنية.</p>
+        </div>
+    </div>
+
+    <div class="md:col-span-6 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 hover:shadow-lg border-t-4 border-primary">
+        <div class="h-64 overflow-hidden"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('10.jpg')"></div></div>
+        <div class="p-8">
+            <h3 class="font-headline-md text-primary mb-3" data-i18n="programs.awareTitle">التوعية المجتمعية</h3>
+            <p class="font-body-md text-secondary mb-4 leading-relaxed" data-i18n="programs.awareDesc">حملات توعوية تستهدف القضايا الاجتماعية والتربوية لتعزيز الترابط المجتمعي ونشر المعرفة.</p>
+        </div>
+    </div>
+
+    <div class="md:col-span-6 group program-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col shadow-sm transition-all duration-300 hover:shadow-lg border-t-4 border-primary">
+        <div class="h-64 overflow-hidden"><div class="w-full h-full program-image transition-transform duration-500 bg-cover bg-center" style="background-image: url('11.jpeg')"></div></div>
+        <div class="p-8">
+            <h3 class="font-headline-md text-primary mb-3" data-i18n="programs.envTitle">البرامج البيئية</h3>
+            <p class="font-body-md text-secondary mb-4 leading-relaxed" data-i18n="programs.envDesc">مبادرات الحفاظ على البيئة والاستدامة، وتشجيع الممارسات الصديقة للبيئة.</p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-24">
+<div class="bg-primary-container text-on-primary rounded-2xl p-8 md:p-20 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="font-headline-lg mb-6" data-i18n="programs.ctaTitle">هل أنت مستعد للمشاركة في التغيير؟</h2>
+<p class="font-body-lg mb-10 opacity-90 max-w-2xl mx-auto" data-i18n="programs.ctaDesc">انضم إلى آلاف المستفيدين والمتطوعين الذين يساهمون يومياً في بناء مستقبل أفضل.</p>
+<div class="flex flex-wrap justify-center gap-4">
+<button class="bg-surface text-primary px-8 py-4 rounded-full font-label-md font-bold hover:bg-surface-bright transition-all cursor-pointer" onclick="openModal('join')" data-i18n="programs.volunteer">تطوع معنا</button>
+</div>
+</div>
+<div class="absolute inset-0 opacity-10 pointer-events-none"><svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%"><defs><pattern height="10" id="grid" patternunits="userSpaceOnUse" width="10"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"></path></pattern></defs><rect fill="url(#grid)" height="100" width="100"></rect></svg></div>
+</div>
+</section>
+</main>
+
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="flex flex-col gap-4">
+    <div class="font-headline-md text-on-surface">ISNAD Center</div>
+    <p class="font-body-md text-on-surface-variant" data-i18n="footer.desc">تمكين المجتمعات من خلال الابتكار والتدريب والعمل الإنساني المستدام.</p>
+</div>
+<div class="flex flex-col gap-4">
+    <h4 class="font-label-md text-primary font-bold" data-i18n="footer.quickLinks">الروابط السريعة</h4>
+    <nav class="flex flex-col gap-2">
+        <a class="font-body-md text-on-surface-variant hover:underline transition-opacity" href="projects.html" data-i18n="footer.success">قصص النجاح</a>
+        <a class="font-body-md text-on-surface-variant hover:underline transition-opacity" href="about.html" data-i18n="footer.gallery">معرض الصور</a>
+        <a class="font-body-md text-on-surface-variant hover:underline transition-opacity" href="contact.html" data-i18n="footer.volunteer">تطوع الآن</a>
+    </nav>
+</div>
+<div class="flex flex-col gap-4">
+    <h4 class="font-label-md text-primary font-bold" data-i18n="footer.legal">قانوني</h4>
+    <nav class="flex flex-col gap-2">
+        <a class="font-body-md text-on-surface-variant hover:underline transition-opacity" href="#" data-i18n="footer.privacy">سياسة الخصوصية</a>
+        <a class="font-body-md text-on-surface-variant hover:underline transition-opacity" href="#" data-i18n="footer.terms">شروط الخدمة</a>
+    </nav>
+</div>
+<div class="flex flex-col gap-4">
+    <h4 class="font-label-md text-primary font-bold" data-i18n="footer.contactUs">تواصل معنا</h4>
+    <div class="flex gap-3 items-center"><span class="material-symbols-outlined text-primary">mail</span><span class="font-body-md text-on-surface-variant">Projects@isnadintel.org</span></div>
+    <div class="flex gap-3 items-center"><span class="material-symbols-outlined text-primary">location_on</span><span class="font-body-md text-on-surface-variant" data-i18n="footer.address">المفرق، المملكة الأردنية الهاشمية</span></div>
+</div>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop py-8 border-t border-outline-variant/30 text-center">
+    <p class="font-body-md text-on-surface-variant" data-i18n="footer.rights">© 2024 ISNAD International Center. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+
+<script>
+(function() {
+
+    var translations = {
+        ar: {
+            "nav.home": "الرئيسية", "nav.about": "من نحن", "nav.programs": "البرامج", "nav.projects": "المشاريع", "nav.contact": "اتصل بنا",
+            "btn.joinUs": "انضم إلينا",
+            "modal.joinTitle": "انضم إلى عائلة إسناد", "modal.joinDesc": "اختر نوع العضوية التي تناسب شغفك وكن جزءاً من التغيير.",
+            "modal.typeVolunteer": "متطوع", "modal.typePartner": "شريك", "modal.typeAmbassador": "سفير",
+            "modal.areaInterest": "مجال الاهتمام", "modal.areaHealth": "الصحة", "modal.areaEdu": "التعليم", "modal.areaEnv": "البيئة", "modal.areaRelief": "الإغاثة",
+            "modal.agreeTerms": "أوافق على سياسة الخصوصية و شروط الاستخدام", "modal.joinBtn": "إرسال الطلب",
+            "hero.badge": "تأثيرنا المستدام", "hero.title": "البرامج والخدمات التنموية",
+            "hero.desc": "نحن في مركز إسناد نؤمن بأن التغيير الحقيقي يبدأ من تمكين الأفراد والمجتمعات. صُممت برامجنا لتوفير حلول شاملة ومستدامة للتحديات المعاصرة.",
+            "programs.social": "التمكين الاجتماعي", "programs.womenTitle": "تمكين المرأة",
+            "programs.womenDesc": "نهدف إلى تزويد النساء بالمهارات اللازمة والقيادة الفعالة للمشاركة في صنع القرار وتطوير مجتمعاتهن اقتصادياً واجتماعياً من خلال برامج توعوية وتدريبية مكثفة.",
+            "programs.econTitle": "التمكين الاقتصادي",
+            "programs.econDesc": "خلق فرص مستدامة لتحسين الدخل وتطوير سبل العيش للأسر المحتاجة.",
+            "programs.entreTitle": "ريادة الأعمال", "programs.entreDesc": "دعم المبتكرين وأصحاب المشاريع الناشئة من خلال الاحتضان والإرشاد التقني والمالي.",
+            "programs.proGrowth": "النمو المهني", "programs.trainTitle": "التدريب وبناء القدرات",
+            "programs.trainDesc": "برامج متخصصة لرفع كفاءة الأفراد والمؤسسات، نركز فيها على المهارات الرقمية، القيادة، والإدارة الفنية.",
+            "programs.awareTitle": "التوعية المجتمعية",
+            "programs.awareDesc": "حملات توعوية تستهدف القضايا الاجتماعية والتربوية لتعزيز الترابط المجتمعي ونشر المعرفة.",
+            "programs.envTitle": "البرامج البيئية", "programs.envDesc": "مبادرات الحفاظ على البيئة والاستدامة، وتشجيع الممارسات الصديقة للبيئة.",
+            "programs.ctaTitle": "هل أنت مستعد للمشاركة في التغيير؟",
+            "programs.ctaDesc": "انضم إلى آلاف المستفيدين والمتطوعين الذين يساهمون يومياً في بناء مستقبل أفضل.",
+            "programs.volunteer": "تطوع معنا",
+            "footer.desc": "تمكين المجتمعات من خلال الابتكار والتدريب والعمل الإنساني المستدام.",
+            "footer.quickLinks": "الروابط السريعة", "footer.success": "قصص النجاح", "footer.gallery": "معرض الصور", "footer.volunteer": "تطوع الآن",
+            "footer.legal": "قانوني", "footer.privacy": "سياسة الخصوصية", "footer.terms": "شروط الخدمة",
+            "footer.contactUs": "تواصل معنا", "footer.address": "المفرق، المملكة الأردنية الهاشمية",
+            "footer.rights": "© 2024 ISNAD International Center. جميع الحقوق محفوظة."
+        },
+        en: {
+            "nav.home": "Home", "nav.about": "About Us", "nav.programs": "Programs", "nav.projects": "Projects", "nav.contact": "Contact",
+            "btn.joinUs": "Join Us",
+            "modal.joinTitle": "Join the ISNAD Family", "modal.joinDesc": "Choose the membership type that suits your passion and be part of the change.",
+            "modal.typeVolunteer": "Volunteer", "modal.typePartner": "Partner", "modal.typeAmbassador": "Ambassador",
+            "modal.areaInterest": "Field of Interest", "modal.areaHealth": "Health", "modal.areaEdu": "Education", "modal.areaEnv": "Environment", "modal.areaRelief": "Relief",
+            "modal.agreeTerms": "I agree to the Privacy Policy and Terms of Service", "modal.joinBtn": "Submit Request",
+            "hero.badge": "Our Sustainable Impact", "hero.title": "Development Programs & Services",
+            "hero.desc": "At ISNAD, we believe that real change starts with empowering individuals and communities. Our programs are designed to provide comprehensive and sustainable solutions to contemporary challenges.",
+            "programs.social": "Social Empowerment", "programs.womenTitle": "Women's Empowerment",
+            "programs.womenDesc": "We aim to equip women with the necessary skills and effective leadership to participate in decision-making and develop their communities economically and socially through intensive awareness and training programs.",
+            "programs.econTitle": "Economic Empowerment",
+            "programs.econDesc": "Creating sustainable opportunities to improve income and develop livelihoods for families in need.",
+            "programs.entreTitle": "Entrepreneurship", "programs.entreDesc": "Supporting innovators and startup owners through incubation and technical and financial mentoring.",
+            "programs.proGrowth": "Professional Growth", "programs.trainTitle": "Training & Capacity Building",
+            "programs.trainDesc": "Specialized programs to improve the efficiency of individuals and organizations, focusing on digital skills, leadership, and technical management.",
+            "programs.awareTitle": "Community Awareness",
+            "programs.awareDesc": "Awareness campaigns targeting social and educational issues to enhance community cohesion and spread knowledge.",
+            "programs.envTitle": "Environmental Programs", "programs.envDesc": "Environmental conservation and sustainability initiatives, encouraging eco-friendly practices.",
+            "programs.ctaTitle": "Ready to Be Part of the Change?",
+            "programs.ctaDesc": "Join thousands of beneficiaries and volunteers who contribute daily to building a better future.",
+            "programs.volunteer": "Volunteer With Us",
+            "footer.desc": "Empowering communities through innovation, training, and sustainable humanitarian work.",
+            "footer.quickLinks": "Quick Links", "footer.success": "Success Stories", "footer.gallery": "Gallery", "footer.volunteer": "Volunteer Now",
+            "footer.legal": "Legal", "footer.privacy": "Privacy Policy", "footer.terms": "Terms of Service",
+            "footer.contactUs": "Contact Us", "footer.address": "Al-Mafraq, Hashemite Kingdom of Jordan",
+            "footer.rights": "© 2024 ISNAD International Center. All rights reserved."
+        }
+    };
+
+    var currentLang = 'ar';
+
+    // ===================== المودال =====================
+    window.openModal = function(type) {
+        document.getElementById('modalBackdrop').classList.add('active');
+        document.getElementById('actionModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+    window.closeModal = function() {
+        document.getElementById('modalBackdrop').classList.remove('active');
+        document.getElementById('actionModal').classList.remove('active');
+        document.body.style.overflow = '';
+    };
+    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
+
+    // ===================== تبديل حقول العضوية =====================
+    document.querySelectorAll('input[name="membership"]').forEach(function(r) {
+        r.addEventListener('change', function() {
+            document.getElementById('volunteerFields').classList.add('hidden');
+            document.getElementById('partnerFields').classList.add('hidden');
+            document.getElementById('ambassadorFields').classList.add('hidden');
+            if (this.value === 'volunteer') document.getElementById('volunteerFields').classList.remove('hidden');
+            if (this.value === 'partner') document.getElementById('partnerFields').classList.remove('hidden');
+            if (this.value === 'ambassador') document.getElementById('ambassadorFields').classList.remove('hidden');
+
+            var typeMapAr = { volunteer: 'متطوع', partner: 'شريك', ambassador: 'سفير' };
+            var typeMapEn = { volunteer: 'Volunteer', partner: 'Partner', ambassador: 'Ambassador' };
+            var map = currentLang === 'en' ? typeMapEn : typeMapAr;
+            document.getElementById('hiddenMembershipType').value = map[this.value] || this.value;
+        });
+    });
+
+    // ===================== إرسال الفورم عبر FormSubmit =====================
+    document.getElementById('joinForm').addEventListener('submit', function(e) {
+        if (!document.getElementById('agreeTerms').checked) {
+            e.preventDefault();
+            showToast(currentLang === 'ar' ? 'يرجى الموافقة على سياسة الخصوصية وشروط الاستخدام' : 'Please agree to the Privacy Policy and Terms of Use');
+            return;
+        }
+
+        var selectedType = document.querySelector('input[name="membership"]:checked').value;
+        document.getElementById('hiddenMembershipType').value = { volunteer: 'متطوع', partner: 'شريك', ambassador: 'سفير' }[selectedType];
+
+        if (selectedType === 'volunteer') {
+            removeHiddenFields(['partnerFields', 'ambassadorFields']);
+            renameFields('vol');
+        } else if (selectedType === 'partner') {
+            removeHiddenFields(['volunteerFields', 'ambassadorFields']);
+            renameFields('org');
+        } else if (selectedType === 'ambassador') {
+            removeHiddenFields(['volunteerFields', 'partnerFields']);
+            renameFields('amb');
+        }
+
+        document.querySelectorAll('input[name="membership"]').forEach(function(r) { r.remove(); });
+    });
+
+    function removeHiddenFields(fieldIds) {
+        fieldIds.forEach(function(id) {
+            var container = document.getElementById(id);
+            if (container) {
+                container.querySelectorAll('input, select, textarea').forEach(function(inp) { inp.remove(); });
+            }
+        });
+    }
+
+    function renameFields(prefix) {
+        var nameMap = {
+            'vol': { volName: 'الاسم الكامل', volEmail: 'البريد الإلكتروني', volPhone: 'رقم الهاتف', volArea: 'مجال الاهتمام', volWhy: 'سبب الانضمام' },
+            'org': { orgName: 'اسم المؤسسة', orgEmail: 'البريد الرسمي', orgWeb: 'الموقع الإلكتروني', orgNote: 'نبذة عن الشراكة' },
+            'amb': { ambName: 'الاسم الكامل', ambEmail: 'البريد الإلكتروني', ambSpecialty: 'مجال التخصص', ambBio: 'الخبرات والمهارات' }
+        };
+        var map = nameMap[prefix];
+        if (!map) return;
+        Object.keys(map).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.name = map[id];
+        });
+    }
+
+    // ===================== تنبيه Toast =====================
+    function showToast(message) {
+        var existing = document.querySelector('.isnad-toast');
+        if (existing) existing.remove();
+        var toast = document.createElement('div');
+        toast.className = 'isnad-toast fixed bottom-24 left-1/2 -translate-x-1/2 z-[200] bg-on-surface text-surface px-6 py-3 rounded-xl shadow-2xl font-body-md text-sm max-w-sm text-center';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(function() {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translate(-50%, 20px)';
+            toast.style.transition = 'all 0.3s ease';
+            setTimeout(function() { toast.remove(); }, 300);
+        }, 3200);
+    }
+
+    // ===================== اللغة =====================
+    function setLanguage(lang) {
+        if (!translations[lang]) return;
+        currentLang = lang;
+        localStorage.setItem('isnad_lang', lang);
+        var html = document.documentElement;
+        var body = document.body;
+        body.classList.add('lang-switching');
+        if (lang === 'en') { html.setAttribute('dir', 'ltr'); html.setAttribute('lang', 'en'); body.style.fontFamily = "'Manrope', 'Noto Kufi Arabic', sans-serif"; }
+        else { html.setAttribute('dir', 'rtl'); html.setAttribute('lang', 'ar'); body.style.fontFamily = "'Noto Kufi Arabic', 'Manrope', sans-serif"; }
+        document.querySelectorAll('[data-i18n]').forEach(function(el) { var k = el.getAttribute('data-i18n'); if (translations[lang][k]) el.textContent = translations[lang][k]; });
+        var lb = document.getElementById('langBtn'); if (lb) lb.textContent = lang === 'ar' ? 'EN' : 'عربي';
+        document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold'); l.classList.add('text-secondary'); if (l.getAttribute('href') === 'programs.html') { l.classList.remove('text-secondary'); l.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1', 'font-bold'); } });
+        var mm = document.getElementById('mobileMenu'); if (mm) { if (lang === 'en') mm.classList.add('slide-left'); else mm.classList.remove('slide-left'); mm.classList.remove('active'); body.style.overflow = ''; }
+        var btt = document.getElementById('backToTop'); if (btt) { btt.classList.remove('left-8', 'right-8'); btt.classList.add(lang === 'en' ? 'right-8' : 'left-8'); }
+        document.title = lang === 'en' ? 'Programs & Services | ISNAD International Center' : 'البرامج والخدمات | مركز إسناد الدولي';
+
+        var volArea = document.getElementById('volArea');
+        if (volArea) {
+            var firstOpt = volArea.querySelector('option:first-child');
+            if (firstOpt) firstOpt.textContent = translations[lang]['modal.areaInterest'] || 'مجال الاهتمام';
+        }
+
+        setTimeout(function() { body.classList.remove('lang-switching'); }, 250);
+    }
+    window.setLanguage = setLanguage;
+    var saved = localStorage.getItem('isnad_lang'); if (saved && translations[saved]) setLanguage(saved);
+
+    // ===================== القائمة المتنقلة =====================
+    document.getElementById('menuBtn').addEventListener('click', function() { document.getElementById('mobileMenu').classList.add('active'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('closeMenuBtn').addEventListener('click', function() { document.getElementById('mobileMenu').classList.remove('active'); document.body.style.overflow = ''; });
+    document.querySelectorAll('#mobileMenu a').forEach(function(l) { l.addEventListener('click', function() { document.getElementById('mobileMenu').classList.remove('active'); document.body.style.overflow = ''; }); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeModal(); document.getElementById('mobileMenu').classList.remove('active'); document.body.style.overflow = ''; } });
+
+    // ===================== زر العودة للأعلى =====================
+    var btt = document.getElementById('backToTop'); var hdr = document.querySelector('header'); var st = false;
+    window.addEventListener('scroll', function() { if (!st) { window.requestAnimationFrame(function() { var y = window.scrollY; if (y > 600) btt.classList.add('show'); else btt.classList.remove('show'); if (y > 50) { hdr.classList.add('shadow-md'); hdr.style.backgroundColor = 'rgba(248,249,250,0.95)'; hdr.style.backdropFilter = 'blur(8px)'; } else { hdr.classList.remove('shadow-md'); hdr.style.backgroundColor = ''; hdr.style.backdropFilter = 'none'; } st = false; }); st = true; } });
+    btt.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // ===================== دوران اللوغو =====================
+    window.spinLogo = function(e) {
+        if (e) e.preventDefault();
+        var w = document.getElementById('logoWrapper');
+        if (w && !w.classList.contains('spinning')) {
+            w.classList.add('spinning');
+            setTimeout(function() { w.classList.remove('spinning'); }, 1100);
+        }
+    };
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>الأخبار والفعاليات | ISNAD International Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Kufi+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9fa",
+                    "inverse-primary": "#ffaedb",
+                    "on-secondary-container": "#616363",
+                    "primary-container": "#8a2b6b",
+                    "surface-container": "#edeeef",
+                    "secondary-container": "#dfe0e0",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#9b3979",
+                    "on-surface-variant": "#53424a",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "on-surface": "#191c1d",
+                    "primary": "#6d0f52",
+                    "tertiary": "#3a3a3a",
+                    "on-primary-container": "#ffaada",
+                    "tertiary-fixed-dim": "#c8c6c6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#e2e2e2",
+                    "inverse-surface": "#2e3132",
+                    "on-error": "#ffffff",
+                    "secondary": "#5d5f5f",
+                    "primary-fixed": "#ffd8eb",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-dim": "#d9dadb",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#515151",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#454747",
+                    "on-primary-fixed-variant": "#7d2060",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "surface-container-low": "#f3f4f5",
+                    "background": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed-dim": "#ffaedb",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed": "#e4e2e2",
+                    "outline-variant": "#d8c0ca",
+                    "outline": "#85727b",
+                    "on-tertiary-container": "#c5c4c3",
+                    "on-primary-fixed": "#3c002b",
+                    "secondary-fixed-dim": "#c6c6c7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Noto Kufi Arabic", "Manrope"],
+                    "label-md": ["Noto Kufi Arabic", "Manrope"],
+                    "headline-md": ["Noto Kufi Arabic", "Manrope"],
+                    "headline-lg": ["Noto Kufi Arabic", "Manrope"],
+                    "headline-lg-mobile": ["Noto Kufi Arabic", "Manrope"],
+                    "body-lg": ["Noto Kufi Arabic", "Manrope"],
+                    "label-sm": ["Noto Kufi Arabic", "Manrope"],
+                    "body-md": ["Noto Kufi Arabic", "Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav-link {
+            border-bottom: 2px solid #6d0f52;
+            color: #6d0f52;
+            font-weight: 700;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 12px rgba(0,0,0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">
+                ISNAD Center
+            </div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">About Us</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Programs</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Projects</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1 font-bold" href="#">News</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-secondary hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 border border-primary text-primary font-label-md rounded-lg hover:bg-primary hover:text-white transition-all">Join Us</button>
+<button class="px-6 py-2 bg-primary text-white font-label-md rounded-lg hover:opacity-90 transition-all shadow-sm">Donate</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Header -->
+<section class="relative py-24 bg-surface-container-low overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center">
+<h1 class="font-display-lg text-display-lg text-primary mb-6">الأخبار والفعاليات</h1>
+<p class="font-body-lg text-body-lg text-secondary max-w-2xl mx-auto mb-12">
+                    ابقَ على اطلاع دائم بآخر مستجدات مركز إسناد الدولي، وشاركنا في بناء مستقبل أفضل من خلال برامجنا وفعالياتنا المجتمعية.
+                </p>
+<!-- Search & Filters -->
+<div class="max-w-3xl mx-auto bg-surface-container-lowest p-2 rounded-xl custom-shadow flex flex-col md:flex-row gap-2">
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pr-12 pl-4 py-3 bg-transparent border-none focus:ring-0 font-body-md" placeholder="ابحث عن خبر أو فعالية..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 md:pb-0">
+<button class="whitespace-nowrap px-6 py-2 bg-primary text-white rounded-lg font-label-md">الكل</button>
+<button class="whitespace-nowrap px-6 py-2 text-secondary hover:bg-surface-container rounded-lg font-label-md transition-colors">ورش عمل</button>
+<button class="whitespace-nowrap px-6 py-2 text-secondary hover:bg-surface-container rounded-lg font-label-md transition-colors">فعاليات</button>
+<button class="whitespace-nowrap px-6 py-2 text-secondary hover:bg-surface-container rounded-lg font-label-md transition-colors">إعلانات</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Section -->
+<section class="py-20 max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main News Grid -->
+<div class="lg:col-span-8 space-y-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- News Card 1 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all hover:shadow-lg">
+<div class="h-56 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A group of diverse women sitting in a modern workshop space, engaged in a discussion. The room is bright with natural sunlight, featuring clean white walls and purple accent chairs. The style is professional and documentary-like, emphasizing empowerment and community focus." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQP2X-GvAoMOmBtOixtz5Cn8afpNisLvlOzMvmOV9a8UolsE0b1Q2eCbI24V4XGt_oBLynn4Zp4rWXu3pkXGzCE83Uwnu8-L7NwK1m02cC5GAk8IRuOw2zm-lea9M-bzbwoyrDj2lRLD6us5oH3xwUTQRBRME6NGjhsdNweuKSSgRZQ22zTHZXt70J-2_HI0WqewI9acu-KkcyjTNjNm5jlBldiuDEDwgIGK732Yegsnb51hwgxuq0Iwv312_7MEyajdTL58RkoUM')"></div>
+<div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-label-sm font-label-sm">ورشة عمل</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-outline mb-3">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-label-sm">15 مايو 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors">ورشة عمل حول تمكين المرأة الريفية</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 line-clamp-2">
+                                    أطلق مركز إسناد مبادرة جديدة تهدف إلى تزويد النساء في المناطق الريفية بالمهارات التقنية والقيادية اللازمة...
+                                </p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group/link" href="#">
+                                    إقرأ المزيد
+                                    <span class="material-symbols-outlined transition-transform group-hover/link:-translate-x-1">arrow_back</span>
+</a>
+</div>
+</div>
+<!-- News Card 2 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all hover:shadow-lg">
+<div class="h-56 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A professional conference room with people watching a presentation on a large screen showing global impact statistics. The lighting is sophisticated and warm, highlighting the purple branding of ISNAD International Center. The scene conveys a sense of international cooperation and strategic planning." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiOvDyhdZUkZujfxamgkEc3TYBgRHXaZg1Q49OvLRWlkAvcbeYDFsC1BbEBF5bt8q0MS8dzMGoBksDfjQ1GDQgVn5mJ7-l5pCnqW5ex6_N4AyR0b12T1g3OKvI-laFxkTuPiU_21_JPfWI8xxMc9ljsLaVWObupkZSpQQTBgB7uLstAmJkt7U3ciW0d4Dx_5z8VeuoMdBz47luTj6RR6NNwJo-h87jWuX-YP9q6-mhCWehk74f0EDkCl7UTq7QE49_Kj7kMkbK_eA')"></div>
+<div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-label-sm font-label-sm">فعاليات</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-outline mb-3">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-label-sm">12 مايو 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors">مؤتمر التنمية المستدامة السنوي</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 line-clamp-2">
+                                    استضاف المركز مجموعة من الخبراء الدوليين لمناقشة تحديات التنمية المستدامة في الشرق الأوسط...
+                                </p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group/link" href="#">
+                                    إقرأ المزيد
+                                    <span class="material-symbols-outlined transition-transform group-hover/link:-translate-x-1">arrow_back</span>
+</a>
+</div>
+</div>
+<!-- News Card 3 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all hover:shadow-lg">
+<div class="h-56 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A high-tech innovation lab with young students working on sustainable energy prototypes. Bright studio lighting illuminates the clean space, emphasizing progress and modern education. Purple neon accents and high-end equipment suggest a futuristic and academic environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9jBr-9dx-CSnbS013df_zzNQQk6EQ0OYt9kAmnyzcc14GORATW7hvvhd8F2fkNrvCzx0jaxUGMNjM08nvUXOLGSVEHO_a1ZaaZXXniRqRMAqEjrU8gqPsOzPayYhhEvLM-tf59yT27JeHGwy-xjmtXYEpoBHvQ4Tgg8jtIIEYBwZFrMO1lzR3oLGX5pLtYMquFawfo_gBIeJWM3dP9bZV_nboJ_Ae-6OwE5qNmWtBmazwp1AkU1bkrm0qH22G9VXpETJ5iu-yipo')"></div>
+<div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-label-sm font-label-sm">إعلانات</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-outline mb-3">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-label-sm">10 مايو 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors">فتح باب التسجيل في مسرعة الابتكار</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 line-clamp-2">
+                                    يسرنا الإعلان عن بدء استقبال طلبات المشاركة في برنامج مسرعة الابتكار الاجتماعي للشباب...
+                                </p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group/link" href="#">
+                                    إقرأ المزيد
+                                    <span class="material-symbols-outlined transition-transform group-hover/link:-translate-x-1">arrow_back</span>
+</a>
+</div>
+</div>
+<!-- News Card 4 -->
+<div class="group bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden transition-all hover:shadow-lg">
+<div class="h-56 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A celebratory event with humanitarian workers smiling and holding an award. The atmosphere is warm and joyful, with soft focus background and elegant lighting. The overall aesthetic is professional, corporate, and heartwarming, showcasing the success of international aid efforts." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAADNWdqbmeCLGZu2FHETtEvVrdA6Fz3Jdt9KY-tl4R3rdBc43lbJSPjFwi0cSf9J-rc4-_7hEHCCtW_KBklstIWGG-_8ciT-SJQCbyM76IbZDxkg9aQcrcr5dy6u7BdJxvdaBxnX0waS4RcRa3CuDk6QJkUwU9o_cLgwRKpFa4dsjq5Xc5VZ9N2xQKFz9oxXnOvAVfZZPq3v9vcfKZKVUfDBwByqMor9KrUC83omziBBX5D7sdHtXzRJ2LfA6rIZ5ipI_GCxlc-98')"></div>
+<div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-label-sm font-label-sm">قصص نجاح</div>
+</div>
+<div class="p-6">
+<div class="flex items-center gap-2 text-outline mb-3">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-label-sm">05 مايو 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-primary transition-colors">تكريم فريق إسناد للعمل الإنساني</h3>
+<p class="font-body-md text-body-md text-secondary mb-6 line-clamp-2">
+                                    حصل المركز على جائزة التميز في العمل الإنساني الدولي لعام 2024 تقديراً لجهوده المتواصلة...
+                                </p>
+<a class="inline-flex items-center gap-2 text-primary font-label-md group/link" href="#">
+                                    إقرأ المزيد
+                                    <span class="material-symbols-outlined transition-transform group-hover/link:-translate-x-1">arrow_back</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar: Upcoming Events -->
+<aside class="lg:col-span-4 space-y-gutter">
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 border-r-4 border-primary pr-4">فعاليات قادمة</h2>
+<div class="space-y-6">
+<!-- Event 1 -->
+<div class="flex gap-4 p-4 bg-surface-container-lowest rounded-xl border border-transparent hover:border-primary-container transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col items-center justify-center bg-primary text-white w-16 h-16 rounded-lg flex-shrink-0">
+<span class="text-xl font-bold">22</span>
+<span class="text-[10px] uppercase">يونيو</span>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-label-md text-on-surface leading-tight mb-1">منتدى القادة الشباب</h4>
+<p class="text-label-sm text-secondary">09:00 صباحاً - دبي</p>
+<button class="mt-2 text-primary text-label-sm font-bold underline underline-offset-4">سجل الآن</button>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex gap-4 p-4 bg-surface-container-lowest rounded-xl border border-transparent hover:border-primary-container transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col items-center justify-center bg-secondary text-white w-16 h-16 rounded-lg flex-shrink-0">
+<span class="text-xl font-bold">30</span>
+<span class="text-[10px] uppercase">يونيو</span>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-label-md text-on-surface leading-tight mb-1">ندوة التحول الرقمي</h4>
+<p class="text-label-sm text-secondary">04:00 مساءً - أونلاين</p>
+<button class="mt-2 text-primary text-label-sm font-bold underline underline-offset-4">سجل الآن</button>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex gap-4 p-4 bg-surface-container-lowest rounded-xl border border-transparent hover:border-primary-container transition-all cursor-pointer shadow-sm">
+<div class="flex flex-col items-center justify-center bg-primary text-white w-16 h-16 rounded-lg flex-shrink-0">
+<span class="text-xl font-bold">05</span>
+<span class="text-[10px] uppercase">يوليو</span>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-label-md text-on-surface leading-tight mb-1">معرض الفنون المجتمعي</h4>
+<p class="text-label-sm text-secondary">10:00 صباحاً - المركز الرئيسي</p>
+<button class="mt-2 text-primary text-label-sm font-bold underline underline-offset-4">سجل الآن</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-10 py-3 border-2 border-primary text-primary rounded-xl font-label-md hover:bg-primary hover:text-white transition-all">
+                            عرض كافة الفعاليات
+                        </button>
+</div>
+<!-- Promo Section -->
+<div class="relative rounded-2xl overflow-hidden aspect-[4/5] custom-shadow">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A portrait of a smiling volunteer in a purple ISNAD vest, working in a garden or community space. The sun is setting, creating a warm, golden hour glow. The depth of field is shallow, highlighting the volunteer's optimistic expression and the vibrant green of the plants. Professional NGO photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMXAEAxzqVBg6Ba_30o4oAqKL46ChSzVL5_BOfwhInrY6m0rCjC48dSOgR96EBdh6ibdoLUrYjQ5aIgAvqzf-AMFuaXnRRKBlxv_6OmLlzT7vPFQ3aZjHdCsZvUgrKML6SzaqdTygvDnjSND2KrLk82KndGR4OlW9NtuvOYLZb3FCNis72PYF1h6OchxdhYOWf7cON3R7TdZPG7ifTk_5c2iakkV69OIhyPELfU_GoPl6lZrlRPtV4vcfs-yS1DEzgdyb_B_iYKho')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-8 text-white">
+<h3 class="font-headline-md text-headline-md mb-4">كن جزءاً من التغيير</h3>
+<p class="font-body-md text-body-md mb-6 opacity-90">تطوع معنا اليوم وساهم في مشاريعنا التنموية حول العالم.</p>
+<button class="bg-white text-primary px-6 py-3 rounded-xl font-label-md w-fit">انضم إلينا</button>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<!-- Newsletter Subscription -->
+<section class="bg-primary py-20">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="text-white max-w-xl">
+<h2 class="font-display-lg text-display-lg mb-4">اشترك في نشرتنا الإخبارية</h2>
+<p class="font-body-lg text-body-lg opacity-80">كن أول من يعلم بآخر الأخبار، المبادرات، والفرص المتاحة في المركز.</p>
+</div>
+<div class="w-full md:w-auto flex flex-col sm:flex-row gap-4">
+<input class="px-8 py-4 rounded-xl border-none w-full sm:w-80 font-body-md text-on-surface" placeholder="بريدك الإلكتروني" type="email"/>
+<button class="px-10 py-4 bg-white text-primary font-label-md rounded-xl hover:bg-opacity-90 transition-all whitespace-nowrap">اشترك الآن</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="space-y-6">
+<div class="font-headline-md text-headline-md text-on-surface font-bold">ISNAD Center</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    مركز دولي متخصص في التنمية والعمل الإنساني، نسعى لتمكين المجتمعات وتحقيق الأثر المستدام.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">language</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-wider">الروابط السريعة</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">قصص النجاح</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">المعرض</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">تطوع معنا</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-wider">قانوني</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">سياسة الخصوصية</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">شروط الخدمة</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-primary mb-6 uppercase tracking-wider">اتصل بنا</h4>
+<ul class="space-y-4 font-body-md text-on-surface-variant">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span>دبي، الإمارات العربية المتحدة</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span>info@isnad-center.org</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span>+971 4 000 0000</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="py-8 px-margin-desktop border-t border-outline-variant max-w-container-max mx-auto text-center font-body-md text-on-surface-variant opacity-70">
+            © 2024 ISNAD International Center. All rights reserved.
+        </div>
+</footer>
+<script>
+        // Micro-interactions and simple effects
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add smooth reveal animation for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.group.bg-surface-container-lowest').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>
